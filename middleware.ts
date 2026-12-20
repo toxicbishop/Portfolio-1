@@ -9,17 +9,24 @@ const MAX_REQUESTS = 100; // sensible default
 // you should use a centralized store like Redis (e.g., Upstash) instead of an in-memory Map.
 const rateLimitMap = new Map<string, { count: number; lastReset: number }>();
 
+const MAX_RATE_LIMIT_ENTRIES = 1000;
+
 export function middleware(request: NextRequest) {
     const ip =
         request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
         request.headers.get('x-real-ip') ??
         'unknown';
 
-    // For "user-based" rate limiting, we could check a session token or auth header
-    // Here we use the IP or a potential user identifier
-    const identifier = request.headers.get('x-user-id') || ip;
+    const identifier = ip;
 
     const currentTime = Date.now();
+    if (rateLimitMap.size > MAX_RATE_LIMIT_ENTRIES) {
+        rateLimitMap.forEach((value, key) => {
+            if (currentTime - value.lastReset > RATE_LIMIT_WINDOW) {
+                rateLimitMap.delete(key);
+            }
+        });
+    }
     const rateLimitData = rateLimitMap.get(identifier);
 
     if (!rateLimitData || (currentTime - rateLimitData.lastReset) > RATE_LIMIT_WINDOW) {

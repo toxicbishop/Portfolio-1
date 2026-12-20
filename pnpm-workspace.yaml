@@ -3,7 +3,11 @@ packages:
 allowBuilds:
   unrs-resolver: false
 overrides:
-  postcss: 8.5.18
-  sharp: 0.35.4
-  minimatch: ">=9.0.7"
+  postcss: 8.5.35
+  postcss-selector-parser: ">=6.1.5"
+  sharp: 0.35.6
+  minimatch: ">=11.0.8"
   js-yaml: 4.3.2
+  cross-spawn: ">=7.1.1"
+  semver@^7: ">=7.8.6"
+  semver@^6: 6.3.2
