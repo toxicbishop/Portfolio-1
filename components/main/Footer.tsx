@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import {
     RxDiscordLogo,
     RxGithubLogo,
@@ -46,12 +47,12 @@ const Footer = () => {
                     </div>
                     <div className="min-w-[200px] h-auto flex flex-col items-center justify-start">
                         <div className="font-bold text-[16px]">Legal</div>
-                        <a href="/privacy" className="flex flex-row items-center my-[15px] cursor-pointer hover:text-purple-500 transition-colors">
+                        <Link href="/privacy" className="flex flex-row items-center my-[15px] cursor-pointer hover:text-purple-500 transition-colors">
                             <span className="text-[15px] ml-[6px]">Privacy Policy</span>
-                        </a>
-                        <a href="/terms" className="flex flex-row items-center my-[15px] cursor-pointer hover:text-purple-500 transition-colors">
+                        </Link>
+                        <Link href="/terms" className="flex flex-row items-center my-[15px] cursor-pointer hover:text-purple-500 transition-colors">
                             <span className="text-[15px] ml-[6px]">Terms & Conditions</span>
-                        </a>
+                        </Link>
                     </div>
                     <div className="min-w-[200px] h-auto flex flex-col items-center justify-start">
                         <div className="font-bold text-[16px]">Contact</div>

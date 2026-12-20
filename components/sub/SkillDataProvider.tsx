@@ -3,6 +3,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useInView } from "react-intersection-observer";
+import { withBasePath } from "@/utils/assetPath";
 import Image from "next/image";
 
 interface Props {
@@ -34,7 +35,7 @@ const SkillDataProvider = ({ src, width, height, index }: Props) => {
             className="flex items-center justify-center p-2"
         >
             <Image 
-                src={src} 
+                src={withBasePath(src)} 
                 width={width} 
                 height={height} 
                 alt="skill image" 

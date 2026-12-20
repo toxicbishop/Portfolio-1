@@ -1,4 +1,5 @@
 import { Socials } from "@/constants";
+import { withBasePath } from "@/utils/assetPath";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -10,7 +11,7 @@ const Navbar = () => {
         <Link href="/" className="h-auto w-auto flex flex-row items-center">
           <div className="h-[40px] w-[40px] rounded-full overflow-hidden border border-[#7042f88b]">
             <Image
-              src="/assets/pranav.png"
+              src={withBasePath("/assets/pranav.png")}
               alt="logo"
               width={150}
               height={150}
@@ -48,7 +49,7 @@ const Navbar = () => {
               target="_blank"
               rel="noopener noreferrer">
               <Image
-                src={social.src}
+                src={withBasePath(social.src)}
                 alt={social.name}
                 key={social.name}
                 width={24}

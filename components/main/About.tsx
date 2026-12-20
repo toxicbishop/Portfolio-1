@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { slideInFromBottom, slideInFromLeft, slideInFromRight, slideInFromTop } from "@/utils/motion";
+import { withBasePath } from "@/utils/assetPath";
 import { InView } from "react-intersection-observer";
 
 const About = () => {
@@ -41,7 +42,7 @@ const About = () => {
                             className="flex items-center justify-center w-[250px] h-[250px] rounded-full overflow-hidden border-[6px] border-[#7042f88b] bg-gradient-to-r from-purple-500 to-cyan-500"
                         >
                             <Image
-                                src="/assets/pranav.png"
+                                src={withBasePath("/assets/pranav.png")}
                                 alt="profile"
                                 width={250}
                                 height={250}
@@ -98,7 +99,7 @@ const About = () => {
                     playsInline
                     preload="false"
                     className="h-full"
-                    src="/assets/encryption.webm/"
+                    src={withBasePath("/assets/encryption.webm")}
                 />
             </div>
         </section>

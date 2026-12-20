@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/main/Navbar";
 import Footer from "@/components/main/Footer";
+import { withBasePath } from "@/utils/assetPath";
 import StarsCanvas from "@/components/main/StarsCanvasClient";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -11,9 +12,9 @@ export const metadata: Metadata = {
     title: "Pranav Arun | Portfolio",
     description: "Welcome to Pranav Arun's professional portfolio showcase.",
     icons: {
-        icon: "/favicon.png",
-        shortcut: "/favicon.png",
-        apple: "/favicon.png",
+        icon: withBasePath("/favicon.png"),
+        shortcut: withBasePath("/favicon.png"),
+        apple: withBasePath("/favicon.png"),
     },
 };
 

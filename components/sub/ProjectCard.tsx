@@ -1,3 +1,4 @@
+import { withBasePath } from "@/utils/assetPath";
 import Image from "next/image";
 import React from "react";
 
@@ -13,7 +14,7 @@ const ProjectCard = ({ title, description, link, src }: Props) => {
         <div className="relative overflow-hidden rounded-lg shadow-lg border border-[#2A0E61] h-full cursor-pointer hover:border-purple-500 transition-colors duration-300 bg-[#03001417] backdrop-blur-md">
             {src && (
                 <Image
-                    src={src}
+                    src={withBasePath(src)}
                     alt={title}
                     width={1000}
                     height={1000}

@@ -1,4 +1,5 @@
 import React from "react";
+import { withBasePath } from "@/utils/assetPath";
 import HeroContent from "../sub/HeroContent";
 
 const Hero = () => {
@@ -10,7 +11,7 @@ const Hero = () => {
                 loop
                 className="rotate-100 absolute md:top-[-240px] lg:top-[-335px] top-[-400px] left-0 z-[0] w-full h-full object-cover"
             >
-                <source src="/assets/blackhole.webm" type="video/webm" />
+                <source src={withBasePath("/assets/blackhole.webm")} type="video/webm" />
             </video>
             <HeroContent />
         </div>

@@ -7,6 +7,7 @@ import {
 	libraries,
 } from "@/constants";
 import React from "react";
+import { withBasePath } from "@/utils/assetPath";
 import SkillDataProvider from "../sub/SkillDataProvider";
 import SkillText from "../sub/SkillText";
 import { InView } from "react-intersection-observer";
@@ -150,7 +151,7 @@ const Skills = () => {
                         loop
                         muted
                         autoPlay
-                        src="/assets/cards-video.webm"
+                        src={withBasePath("/assets/cards-video.webm")}
                     />
                 </div>
             </div>

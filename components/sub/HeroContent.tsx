@@ -9,6 +9,7 @@ import {
 } from "@/utils/motion";
 import { BsStars } from "react-icons/bs";
 import Image from "next/image";
+import { withBasePath } from "@/utils/assetPath";
 import { InView } from "react-intersection-observer";
 
 const HeroContent = () => {
@@ -111,7 +112,7 @@ const HeroContent = () => {
                     ref={ref}
                     initial="hidden"
                     animate={inView ? "visible" : "hidden"}
-                    href="/about"
+                    href={withBasePath("/about")}
                     variants={slideInFromLeft(1)}
                     className="py-2 px-6 button-primary text-center text-white cursor-pointer rounded-lg">
                     Learn More!
@@ -124,7 +125,7 @@ const HeroContent = () => {
                     ref={ref}
                     initial="hidden"
                     animate={inView ? "visible" : "hidden"}
-                    href="/resume.pdf"
+                    href={withBasePath("/resume.pdf")}
                     target="_blank"
                     rel="noopener noreferrer"
                     variants={slideInFromLeft(1.2)}
@@ -145,7 +146,7 @@ const HeroContent = () => {
                 variants={slideInFromRight(0.8)}
                 className="w-full md:w-3/6 h-full flex justify-center items-center z-40">
                 <Image
-                  src="/assets/mainIconsdark.svg"
+                  src={withBasePath("/assets/mainIconsdark.svg")}
                   alt="work icons"
                   height={650}
                   width={650}

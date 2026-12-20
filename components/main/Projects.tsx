@@ -27,7 +27,6 @@ const Projects = () => {
                     src="/projects/CRYPTVAULT.png"
                     title="CryptVault"
                     description="Secure AES-256 file encryption with blockchain-based audit logging for tamper-resistant compliance tracking and forensic verification."
-                    link="#"
                 />
                 <ProjectCard
                     src="/projects/voting-system.png"
