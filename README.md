@@ -1,30 +1,29 @@
-# My - Full Stack Developer Portfolio
+# Pranav Arun — Full-Stack & Cloud Developer Portfolio
 
 [![Build Status](https://github.com/toxicbishop/Portfolio-1/actions/workflows/ci.yml/badge.svg)](https://github.com/toxicbishop/Portfolio-1/actions/workflows/ci.yml)
-![Next.js](https://img.shields.io/badge/Next.js-000000?logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-18-20232A?logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?logo=tailwind-css&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 
-This is the source code for my professional portfolio website, built using modern web technologies focusing on performance, scalability, and exceptional user experience.
+Source code for my space-themed personal portfolio website, built with Next.js 15, TypeScript, Tailwind CSS, Framer Motion, and Three.js.
 
 ## Tech Stack
 
-- **Frontend**: Next.js 14, React, TypeScript, Tailwind CSS
-- **Backend**: Express.js, Flask, Node.js
-- **Database**: MySQL, MongoDB, SQLAlchemy, Supabase
-- **Animations**: Framer Motion, Three.js
-- **Dev Tools**: Git, GitHub, Vercel, VS Code, Vite
+- **Frontend**: Next.js 15, React 18, TypeScript, Tailwind CSS
+- **Backend & Languages**: Node.js, Express.js, Flask, Go, Python, Java, C, C++, Dart
+- **Databases**: MySQL, PostgreSQL, MongoDB, Redis, Supabase, Firebase, SQLAlchemy, Prisma
+- **AI / ML & Mobile**: PyTorch, TensorFlow, Chroma DB, Gemini AI, Jupyter, Flutter, React Native, Ionic
+- **Cloud & DevOps**: AWS, AWS Lambda, Docker, Vercel, Nginx, Linux, Git, GitHub
+- **Animations & 3D**: Framer Motion, Three.js
 
 ## Features
 
-- **Space Themed UI**: Immersive 3D background effects using Three.js and StarBackground.
-- **Project Showcase**: Detailed view of my recent works and technical contributions.
-- **Skills Section**: Categorized view of my proficiency across Frontend, Backend, and Development Tools.
-- **About Me**: Professional bio highlighting my software engineering foundation.
-- **Responsive Design**: Fully optimized for mobile, tablet, and desktop devices.
-- **Contact**: Direct links to my professional social profiles and email.
+- **Space-Themed 3D UI**: Interactive starfield background with Three.js and glassmorphic sections.
+- **Complete Portfolio Sections**: Hero (with Resume download), About, Skills (6 categories), Experience & Leadership, Education & Spoken Languages, Filterable Projects (21 projects with Live Demo + GitHub links, tech tags, and collaborators), Hackathons & Competitions, Certifications, and Contact (with Zod-validated email composer + social grid).
+- **SEO & Static Export Ready**: Open Graph & Twitter metadata, 1200×630 preview image, JSON-LD `Person` schema, `robots.txt`, `sitemap.xml`, custom 404 page, and GitHub Pages static export support.
+- **Responsive Design**: Mobile navigation menu and fluid layouts across mobile, tablet, and desktop.
 
 ## Getting Started
 
@@ -49,8 +48,9 @@ This is the source code for my professional portfolio website, built using moder
 4. **Open the site**:
    Navigate to [http://localhost:3000](http://localhost:3000)
 
-5. **Personalize Resume**:
-   Upload your own resume in the `public/` directory (e.g., as `resume.pdf`) and update the relevant links in the components (such as `Navbar` or `HeroContent`) to point to your file.
+## Notes
+
+- Static export for GitHub Pages runs with `GITHUB_PAGES=true pnpm build` (outputs to `out/`). Note that `middleware.ts` is only active on server runtimes and does not run during static export.
 
 ## License
 

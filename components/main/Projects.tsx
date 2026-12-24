@@ -1,76 +1,81 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
+import {
+    PROJECTS,
+    PROJECT_CATEGORIES,
+    type ProjectCategory,
+} from "@/constants";
 import ProjectCard from "../sub/ProjectCard";
 
 const Projects = () => {
+    const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+
+    const filteredProjects =
+        activeCategory === "All"
+            ? PROJECTS
+            : PROJECTS.filter((project) => project.category === activeCategory);
+
     return (
-        <div
-            className="flex flex-col items-center justify-center py-20"
+        <section
+            className="flex flex-col items-center justify-center py-20 px-4 md:px-10 z-[20] relative"
             id="projects"
         >
-            <h1 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 py-20">
+            <h2 className="text-[40px] font-semibold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 pt-10 pb-4 text-center">
                 My Projects
-            </h1>
-            <div className="h-full w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 px-10">
-                <ProjectCard
-                    src="/projects/homepage.png"
-                    title="Portfolio Website"
-                    description="A high-performance portfolio built with Next.js 14, Framer Motion, and Tailwind CSS, featuring 3D effects and smooth navigation."
-                    link="https://github.com/toxicbishop/Portfolio-1"
-                />
-                <ProjectCard
-                    src="/projects/DSA-Website-Photo.png"
-                    title="DSA Study Hub"
-                    description="A comprehensive hub for Data Structures and Algorithms study materials, featuring curated resources and interactive learning tools."
-                    link="https://dsa-study-hub.vercel.app/"
-                />
-                <ProjectCard
-                    src="/projects/CRYPTVAULT.png"
-                    title="CryptVault"
-                    description="Secure AES-256 file encryption with blockchain-based audit logging for tamper-resistant compliance tracking and forensic verification."
-                />
-                <ProjectCard
-                    src="/projects/voting-system.png"
-                    title="A Multi-Modal Blockchain Based Voting System"
-                    description="A tamper-proof election platform integrating biometric facial recognition with decentralized Ethereum ledgers."
-                    link="https://github.com/Mohammed0572/VotingSystem"
-                />
-                <ProjectCard
-                    src="/projects/costoflivingbenagluru.png"
-                    title="Bengaluru-cost-explorer"
-                    description="An interactive explorer for analyzing and visualizing the cost of living and real estate trends in Bengaluru."
-                    link="https://costinbengaluru.netlify.app"
-                />
-                <ProjectCard
-                    src="/projects/SMS-Pro.png"
-                    title="Student-Marks-Management"
-                    description="A database-driven management system featuring a graphical user interface for organizing and managing student information efficiently."
-                    link="https://github.com/toxicbishop/Student-Marks-Management"
-                />
-                <ProjectCard
-                    src="/projects/Slotmachine.png"
-                    title="Slot-Machine"
-                    description="A logic-based simulation of a slot machine game, implementing randomized probability and betting mechanics in Python."
-                    link="https://github.com/toxicbishop/Slot-Machine"
-                />
-                <ProjectCard
-                    src="/projects/Music-Player-Photo.png"
-                    title="Music-Player-With-Python"
-                    description="A versatile desktop music player built using Python, supporting core playback features and playlist management."
-                    link="https://github.com/toxicbishop/Music-with-python"
-                />
-                <ProjectCard
-                    src="/projects/pokemon.png"
-                    title="Pokemon-API-Data-Fetcher"
-                    description="An application that connects to the PokeAPI to fetch, process, and display detailed information about various Pokemon."
-                    link="https://github.com/toxicbishop/PokeAPI-Data-Fetcher"
-                />
-                <ProjectCard
-                    title="nanoGPT"
-                    description="A CPU-friendly character-level GPT from scratch in PyTorch featuring modern architecture (RoPE, RMSNorm, GQA) and a modular RAG pipeline with Chroma DB."
-                    link="https://github.com/toxicbishop/nanoGPT"
-                />
+            </h2>
+            <p className="text-gray-400 text-center max-w-2xl mb-10">
+                A collection of full-stack web apps, AI/ML pipelines, distributed
+                systems, mobile apps, and open-source tools.
+            </p>
+
+            <div
+                className="flex flex-wrap items-center justify-center gap-2.5 mb-12 z-[20]"
+                role="group"
+                aria-label="Filter projects by category"
+            >
+                {PROJECT_CATEGORIES.map((category) => {
+                    const count =
+                        category === "All"
+                            ? PROJECTS.length
+                            : PROJECTS.filter((p) => p.category === category)
+                                  .length;
+                    const isActive = activeCategory === category;
+
+                    return (
+                        <button
+                            key={category}
+                            type="button"
+                            onClick={() => setActiveCategory(category)}
+                            className={`px-4 py-2 rounded-full text-sm font-medium transition-all border ${
+                                isActive
+                                    ? "bg-gradient-to-r from-purple-600/80 to-cyan-600/80 text-white border-purple-400 shadow-lg shadow-purple-900/40"
+                                    : "bg-[#03001480] text-gray-300 border-[#7042f861] hover:border-purple-400 hover:text-white"
+                            }`}
+                        >
+                            {category}{" "}
+                            <span className="text-xs opacity-75">({count})</span>
+                        </button>
+                    );
+                })}
             </div>
-        </div>
+
+            <div className="h-full w-full max-w-7xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {filteredProjects.map((project) => (
+                    <ProjectCard
+                        key={project.id}
+                        src={project.src}
+                        title={project.title}
+                        description={project.description}
+                        category={project.category}
+                        github={project.github}
+                        live={project.live}
+                        tech={project.tech}
+                        collaborators={project.collaborators}
+                    />
+                ))}
+            </div>
+        </section>
     );
 };
 

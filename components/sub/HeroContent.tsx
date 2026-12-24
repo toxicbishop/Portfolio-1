@@ -9,6 +9,7 @@ import {
 } from "@/utils/motion";
 import { BsStars } from "react-icons/bs";
 import Image from "next/image";
+import Link from "next/link";
 import { withBasePath } from "@/utils/assetPath";
 import { InView } from "react-intersection-observer";
 
@@ -108,15 +109,17 @@ const HeroContent = () => {
             <div className="flex flex-row gap-4 z-40">
               <InView triggerOnce={false}>
                 {({ inView, ref }) => (
-                  <motion.a
+                  <motion.div
                     ref={ref}
                     initial="hidden"
                     animate={inView ? "visible" : "hidden"}
-                    href={withBasePath("/about")}
-                    variants={slideInFromLeft(1)}
-                    className="py-2 px-6 button-primary text-center text-white cursor-pointer rounded-lg">
-                    Learn More!
-                  </motion.a>
+                    variants={slideInFromLeft(1)}>
+                    <Link
+                      href="/about"
+                      className="inline-block py-2 px-6 button-primary text-center text-white cursor-pointer rounded-lg">
+                      Learn More!
+                    </Link>
+                  </motion.div>
                 )}
               </InView>
               <InView triggerOnce={false}>

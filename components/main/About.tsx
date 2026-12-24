@@ -60,7 +60,7 @@ const About = () => {
                             initial="hidden"
                             animate={inView ? "visible" : "hidden"}
                             variants={slideInFromRight(0.5)}
-                            className="Welcome-box px-[15px] py-[8px] z-[20] brder my-[20px] border-[#7042f88b] opacity-[0.9]"
+                            className="Welcome-box px-[15px] py-[8px] z-[20] border my-[20px] border-[#7042f88b] opacity-[0.9]"
                         >
                             <h1 className="Welcome-text text-[20px] font-bold">
                                 Pranav Arun
@@ -79,7 +79,7 @@ const About = () => {
                             className="Welcome-box px-[15px] w-[90%] md:w-3/4 py-[15px] z-[20] border mb-[20px] border-[#7042f88b] opacity-[0.9]"
                         >
                             <h1 className="Welcome-text text-[16px] w-full text-justify leading-relaxed">
-                                I am a passionate Full Stack Developer dedicated to building pixel-perfect user interfaces with HTML5 and CSS3, while ensuring robust and scalable backend performance. Beyond the web, I possess a strong software engineering foundation with proficiency in Java, Go, and C++, enabling me to solve complex logic and system-level challenges. I am committed to clean code, architectural excellence, and efficient workflows, leveraging Git and GitHub for seamless version control and collaboration.
+                                I am a passionate Full-Stack &amp; Cloud Developer pursuing a B.E. in Computer Science &amp; Business Systems at KSSEM, Bengaluru. I build scalable web applications, distributed backends, and AI/ML pipelines using Next.js, TypeScript, Node.js, Go, Python, Java, and C++. Committed to clean architecture, algorithmic efficiency, and seamless developer workflows, I love turning complex problems into intuitive products.
                             </h1>
                         </motion.div>
                     )}

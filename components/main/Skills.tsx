@@ -2,9 +2,12 @@
 
 import {
     Backend_skill,
+    Database_skill,
     DevTools,
     Frontend_skill,
-	libraries,
+    Language_skill,
+    libraries,
+    type SkillItem,
 } from "@/constants";
 import React from "react";
 import { withBasePath } from "@/utils/assetPath";
@@ -14,136 +17,63 @@ import { InView } from "react-intersection-observer";
 import { slideInFromLeft, slideInFromRight } from "@/utils/motion";
 import { motion } from "framer-motion";
 
+const SKILL_GROUPS: { title: string; items: SkillItem[]; side: "left" | "right" }[] = [
+    { title: "Frontend", items: Frontend_skill, side: "left" },
+    { title: "Backend", items: Backend_skill, side: "right" },
+    { title: "Languages", items: Language_skill, side: "left" },
+    { title: "Databases", items: Database_skill, side: "right" },
+    { title: "Cloud & DevOps", items: DevTools, side: "left" },
+    { title: "AI / ML & Mobile", items: libraries, side: "right" },
+];
+
 const Skills = () => {
     return (
         <section
             id="skills"
-            className="flex flex-col items-center justify-center gap-3 h-fit relative overflow-hidden py-20"
-            style={{ transform: "scale(0.9" }}
+            className="flex flex-col items-center justify-center gap-3 h-fit relative overflow-hidden py-20 z-[20]"
         >
             <SkillText />
 
-            <div className="flex flex-col items-center justify-center w-full px-4 md:px-0 gap-8">
-                <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-8">
-                    <div className="w-full lg:w-1/2">
-                        <InView triggerOnce={false}>
-                            {({ inView, ref }) => (
-                                <motion.div
-                                    ref={ref}
-                                    initial="hidden"
-                                    animate={inView ? "visible" : "hidden"}
-                                    variants={slideInFromLeft(0.5)}
-                                    className="rounded-xl bg-[#03001417] backdrop-blur-md text-[white] w-full py-6 px-6 border border-[#7042f88b]"
-                                >
-                                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-2xl font-bold mb-6 text-center lg:text-left">
-                                        Frontend
-                                    </h3>
-                                    <div className="flex flex-row justify-center lg:justify-start flex-wrap gap-6 items-center">
-                                        {Frontend_skill.map((image, index) => (
-                                            <SkillDataProvider
-                                                key={index}
-                                                src={image.Image}
-                                                width={image.width}
-                                                height={image.height}
-                                                index={index}
-                                            />
-                                        ))}
-                                    </div>
-                                </motion.div>
-                            )}
-                        </InView>
-                    </div>
-                    <div className="w-full lg:w-1/2">
-                        <InView triggerOnce={false}>
-                            {({ inView, ref }) => (
-                                <motion.div
-                                    ref={ref}
-                                    initial="hidden"
-                                    animate={inView ? "visible" : "hidden"}
-                                    variants={slideInFromRight(0.5)}
-                                    className="rounded-xl bg-[#03001417] backdrop-blur-md text-[white] w-full py-6 px-6 border border-[#7042f88b]"
-                                >
-                                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-2xl font-bold mb-6 text-center lg:text-left">
-                                        Backend
-                                    </h3>
-                                    <div className="flex flex-row justify-center lg:justify-start flex-wrap gap-6 items-center">
-                                        {Backend_skill.map((image, index) => (
-                                            <SkillDataProvider
-                                                key={index}
-                                                src={image.Image}
-                                                width={image.width}
-                                                height={image.height}
-                                                index={index}
-                                            />
-                                        ))}
-                                    </div>
-                                </motion.div>
-                            )}
-                        </InView>
-                    </div>
-                </div>
-                <div className="w-full flex flex-col lg:flex-row items-center justify-center gap-8">
-                    <div className="w-full lg:w-1/2">
-                        <InView triggerOnce={false}>
-                            {({ inView, ref }) => (
-                                <motion.div
-                                    ref={ref}
-                                    initial="hidden"
-                                    animate={inView ? "visible" : "hidden"}
-                                    variants={slideInFromLeft(0.5)}
-                                    className="rounded-xl bg-[#03001417] backdrop-blur-md text-[white] w-full py-6 px-6 border border-[#7042f88b]"
-                                >
-                                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-2xl font-bold mb-6 text-center lg:text-left">
-                                        Dev Tools
-                                    </h3>
-                                    <div className="flex flex-row justify-center lg:justify-start flex-wrap gap-6 items-center">
-                                        {DevTools.map((image, index) => (
-                                            <SkillDataProvider
-                                                key={index}
-                                                src={image.Image}
-                                                width={image.width}
-                                                height={image.height}
-                                                index={index}
-                                            />
-                                        ))}
-                                    </div>
-                                </motion.div>
-                            )}
-                        </InView>
-                    </div>
-                    <div className="w-full lg:w-1/2">
-                        <InView triggerOnce={false}>
-                            {({ inView, ref }) => (
-                                <motion.div
-                                    ref={ref}
-                                    initial="hidden"
-                                    animate={inView ? "visible" : "hidden"}
-                                    variants={slideInFromRight(0.5)}
-                                    className="rounded-xl bg-[#03001417] backdrop-blur-md text-[white] w-full py-6 px-6 border border-[#7042f88b]"
-                                >
-                                    <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-2xl font-bold mb-6 text-center lg:text-left">
-                                        Libraries
-                                    </h3>
-                                    <div className="flex flex-row justify-center lg:justify-start flex-wrap gap-6 items-center">
-                                        {libraries.map((image, index) => (
-                                            <SkillDataProvider
-                                                key={index}
-                                                src={image.Image}
-                                                width={image.width}
-                                                height={image.height}
-                                                index={index}
-                                            />
-                                        ))}
-                                    </div>
-                                </motion.div>
-                            )}
-                        </InView>
-                    </div>
-                </div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 w-full max-w-7xl px-4 md:px-10 gap-8 z-[20]">
+                {SKILL_GROUPS.map((group) => (
+                    <InView key={group.title} triggerOnce={true}>
+                        {({ inView, ref }) => (
+                            <motion.div
+                                ref={ref}
+                                initial="hidden"
+                                animate={inView ? "visible" : "hidden"}
+                                variants={
+                                    group.side === "left"
+                                        ? slideInFromLeft(0.25)
+                                        : slideInFromRight(0.25)
+                                }
+                                className="rounded-xl bg-[#03001480] backdrop-blur-md text-white w-full h-full py-6 px-6 border border-[#7042f88b] hover:border-purple-400 transition-colors"
+                            >
+                                <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-cyan-500 text-2xl font-bold mb-5 text-center lg:text-left">
+                                    {group.title}
+                                </h3>
+                                <div className="flex flex-row justify-center lg:justify-start flex-wrap gap-3 items-start">
+                                    {group.items.map((item, index) => (
+                                        <SkillDataProvider
+                                            key={item.skill_name}
+                                            src={item.Image}
+                                            iconKey={item.iconKey}
+                                            color={item.color}
+                                            name={item.skill_name}
+                                            width={item.width}
+                                            height={item.height}
+                                            index={index}
+                                        />
+                                    ))}
+                                </div>
+                            </motion.div>
+                        )}
+                    </InView>
+                ))}
             </div>
 
-            <div className="hidden md:block w-full h-full absolute top-24">
-                <div className="w-full h-full z-[-10] opacity-30 absolute flex items-center justify-center bg-cover">
+            <div className="hidden md:block w-full h-full absolute top-24 pointer-events-none">
+                <div className="w-full h-full z-[-10] opacity-25 absolute flex items-center justify-center bg-cover">
                     <video
                         className="w-full h-auto"
                         preload="false"
